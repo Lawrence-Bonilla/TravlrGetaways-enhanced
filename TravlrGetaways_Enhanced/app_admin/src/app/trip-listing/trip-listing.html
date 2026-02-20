@@ -1,0 +1,29 @@
+<div *ngIf="isLoggedIn()">
+  <button (click)="addTrip()" class="btn btn-info">Add Trip</button>
+</div>
+
+<div class="mt-2 mb-2">
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="text-muted">{{ message }}</div>
+    <div>
+      <button class="btn btn-secondary btn-sm me-2" (click)="prevPage()" [disabled]="page <= 1">Previous</button>
+      <button class="btn btn-secondary btn-sm" (click)="nextPage()" [disabled]="page >= pages">Next</button>
+    </div>
+  </div>
+
+  <div class="mt-2">
+    <span class="me-2">Sort:</span>
+    <button class="btn btn-outline-primary btn-sm me-2" (click)="sort='name'; applyFilters()">Name</button>
+    <button class="btn btn-outline-primary btn-sm" (click)="sort='start'; applyFilters()">Start Date</button>
+  </div>
+</div>
+
+<div class="row">
+  <div *ngFor="let trip of trips" class="col-12 col-md-4">
+    <app-trip-card [trip]="trip" class="card-deck mt-2"></app-trip-card>
+  </div>
+</div>
+
+<div *ngIf="!trips || trips.length === 0" class="alert alert-info mt-3">
+  Loading trips...
+</div>
